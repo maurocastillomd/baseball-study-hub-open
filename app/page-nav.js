@@ -11,6 +11,39 @@ const trail = [location.hash]; // in-app history, so Back never leaves the hub
 const icon = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const BACK = icon('M19 12H5M11 6l-6 6 6 6');
 const TOP = icon('M12 19V5M6 11l6-6 6 6');
+const TALK = icon('M20 5H4v11h4v4l5-4h7z');
+
+/* 6. Feedback on this page. Only on editions that name a feedback repo in
+      <meta name="hub-feedback"> (the open edition). Opens a GitHub form with
+      the page, the section in view and the address already filled in. */
+const FEEDBACK = document.querySelector('meta[name="hub-feedback"]')?.content?.replace(/\/+$/, '') || '';
+function whereNow() {
+  const title = (main.querySelector('h1')?.textContent || document.title).trim().replace(/\s+/g, ' ');
+  let section = '';
+  for (const h of main.querySelectorAll('h2,h3')) {
+    if (!h.offsetParent) continue;
+    if (h.getBoundingClientRect().top > innerHeight * 0.45) break;
+    section = h.textContent.trim().replace(/\s+/g, ' ');
+  }
+  return { title, section, text: [title, section].filter(Boolean).join(' > ') + ' | ' + location.href };
+}
+const FORMS = [
+  ['content-error.yml', 'Something is wrong here', 'Fix: '],
+  ['idea.yml', 'Idea for this page', 'Idea: '],
+  ['bug.yml', 'The page is broken', 'Bug: '],
+];
+/* Optional no-account form: a Google Forms prefilled link whose page field holds __PAGE__. */
+const FEEDBACK_FORM = document.querySelector('meta[name="hub-feedback-form"]')?.content || '';
+function feedbackLinks() {
+  const w = whereNow();
+  const quick = FEEDBACK_FORM.includes('__PAGE__')
+    ? `<a role="menuitem" class="feedback-quick" href="${FEEDBACK_FORM.replace('__PAGE__', encodeURIComponent(w.text.slice(0, 600))).replace(/"/g, '%22')}" target="_blank" rel="noopener">Send feedback on this page</a><p class="feedback-note">No account needed. Or use GitHub:</p>`
+    : '';
+  return quick + FORMS.map(([file, label, lead]) => {
+    const q = new URLSearchParams({ template: file, title: (lead + [w.title, w.section].filter(Boolean).join(' > ')).slice(0, 110) + (location.hash.length > 1 ? ' (' + decodeURIComponent(location.hash.slice(1)).slice(0, 60) + ')' : ''), where: w.text.slice(0, 600) });
+    return `<a role="menuitem" href="${FEEDBACK}/issues/new?${q}" target="_blank" rel="noopener">${label}</a>`;
+  }).join('');
+}
 
 function panelKey(i) { return location.hash + '|' + i; }
 
@@ -94,7 +127,7 @@ function addPageEnd() {
   const bar = document.createElement('nav');
   bar.className = 'page-end reader-no-select';
   bar.setAttribute('aria-label', 'Page navigation');
-  bar.innerHTML = `<button type="button" class="page-end-btn" data-page-end="back" aria-label="Go back" title="Go back">${BACK}</button><button type="button" class="page-end-btn" data-page-end="top" aria-label="Back to top" title="Back to top">${TOP}</button>`;
+  bar.innerHTML = `<button type="button" class="page-end-btn" data-page-end="back" aria-label="Go back" title="Go back">${BACK}</button><button type="button" class="page-end-btn" data-page-end="top" aria-label="Back to top" title="Back to top">${TOP}</button>${FEEDBACK ? `<button type="button" class="page-end-btn" data-feedback-open aria-haspopup="menu" aria-label="Give feedback on this page" title="Give feedback on this page">${TALK}</button>` : ''}`;
   main.append(bar);
 }
 
@@ -125,6 +158,33 @@ toTop.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: smoo
 let topTick = false;
 const showTop = () => { topTick = false; toTop.hidden = window.scrollY < Math.max(500, innerHeight * 0.8); };
 addEventListener('scroll', () => { if (!topTick) { topTick = true; requestAnimationFrame(showTop); } }, { passive: true });
+
+if (FEEDBACK) {
+  const fab = document.createElement('button');
+  fab.type = 'button'; fab.className = 'feedback-fab'; fab.dataset.feedbackOpen = '';
+  fab.setAttribute('aria-haspopup', 'menu'); fab.setAttribute('aria-label', 'Give feedback on this page'); fab.title = 'Give feedback on this page';
+  fab.innerHTML = TALK;
+  const menu = document.createElement('div');
+  menu.className = 'feedback-menu'; menu.hidden = true; menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', 'Feedback on this page');
+  document.body.append(fab, menu);
+  document.documentElement.style.setProperty('--to-top-lift', '58px');
+  let opener = null;
+  const close = (refocus) => { if (menu.hidden) return; menu.hidden = true; if (refocus) opener?.focus(); };
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('[data-feedback-open]');
+    if (!b) { if (!e.target.closest?.('.feedback-menu')) close(false); else setTimeout(() => close(false), 0); return; }
+    e.stopPropagation();
+    if (!menu.hidden && opener === b) return close(true);
+    opener = b;
+    const w = whereNow();
+    menu.innerHTML = `<p class="feedback-where">About: <strong></strong></p>${feedbackLinks()}${FEEDBACK_FORM ? '' : '<p class="feedback-note">Opens a GitHub form. A free GitHub account is needed.</p>'}`;
+    menu.querySelector('strong').textContent = [w.title, w.section].filter(Boolean).join(' > ');
+    menu.hidden = false;
+    menu.querySelector('a').focus();
+  }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(true); });
+  addEventListener('hashchange', () => close(false));
+}
 
 function afterRender() {
   observer.disconnect();

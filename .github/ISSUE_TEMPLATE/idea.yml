@@ -2,6 +2,11 @@ name: Idea or request
 description: A topic, tool or improvement you would like to see.
 labels: [idea]
 body:
+  - type: input
+    id: where
+    attributes:
+      label: Which page or section is it about? (optional)
+      description: Filled in for you when you use the feedback button on a page.
   - type: textarea
     id: idea
     attributes:

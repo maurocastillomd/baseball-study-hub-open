@@ -1,6 +1,6 @@
 {
  "version": 1,
- "reviewed": "2026-10-21",
+ "reviewed": "2026-11-13",
  "intro": "The delivery is a kinetic chain. Force comes up from the ground through the legs and pelvis, gets amplified by the trunk, and is released through the arm. Each phase asks specific joints for specific range, and loads specific tissues. Values are typical of adult (college and pro) pitchers in lab studies. They vary by pitcher, pitch type and measurement method.",
  "sources": {
   "fleisig1995": {
@@ -42,6 +42,16 @@
    "short": "Burkhart 2003",
    "title": "Burkhart SS, Morgan CD, Kibler WB. The disabled throwing shoulder: spectrum of pathology. Part I. Arthroscopy. 2003;19(4):404-420.",
    "type": "Clinical framework"
+  },
+  "diffendaffer2023": {
+   "short": "Diffendaffer 2023",
+   "title": "Diffendaffer AZ, Bagwell MS, Fleisig GS, et al. The clinician's guide to baseball pitching biomechanics. Sports Health. 2023;15(2):274-281. doi:10.1177/19417381221078537",
+   "type": "Clinical review (ASMI)"
+  },
+  "bullock2021": {
+   "short": "Bullock 2021",
+   "title": "Bullock GS, Menon G, Nicholson K, Butler RJ, Arden NK, Filbay SR. Baseball pitching biomechanics in relation to pain, injury, and surgery: a systematic review. J Sci Med Sport. 2021;24(1):13-20. doi:10.1016/j.jsams.2020.06.015",
+   "type": "Systematic review, 11 studies, 1376 pitchers"
   }
  },
  "phases": [
@@ -109,8 +119,8 @@
    "positions": [
     {
      "measure": "Stride length",
-     "value": "≈80–85% of body height",
-     "src": "fleisig1999"
+     "value": "≈80–85% of body height (ASMI's stated target is about 85%)",
+     "src": "diffendaffer2023"
     },
     {
      "measure": "Lead knee flexion at foot contact",
@@ -178,9 +188,10 @@
     }
    ],
    "sc": "Lateral and rotational power from the drive leg (lateral bounds, heidens, rotational med-ball throws). Adductor strength for landing: test with the squeeze test.",
-   "watch": "Opening the trunk early (no separation). It shifts load onto the arm in the next phase.",
+   "watch": "Opening the trunk early (no separation). It shifts load onto the arm in the next phase. In a 2021 systematic review, early trunk rotation went with a higher risk of upper-extremity surgery (hazard ratio 1.69).",
    "watchSrc": [
-    "aguinaldo2007"
+    "aguinaldo2007",
+    "bullock2021"
    ]
   },
   {
@@ -222,7 +233,7 @@
     },
     {
      "measure": "Shoulder anterior force",
-     "value": "≈400 N",
+     "value": "≈380 N",
      "src": "fleisig1995"
     }
    ],
@@ -310,6 +321,11 @@
      "measure": "Elbow flexion at release",
      "value": "≈20–25°",
      "src": "fleisig1999"
+    },
+    {
+     "measure": "Lead knee flexion at release",
+     "value": "≈30°, down from ≈45° at foot contact: the knee extends",
+     "src": "diffendaffer2023"
     },
     {
      "measure": "Trunk forward tilt at release",

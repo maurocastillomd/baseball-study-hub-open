@@ -1,7 +1,11 @@
 // Joint ROM explorer: pick a joint, tap a movement, read its reference range.
 // Self-contained: owns its listeners on the host and returns a cleanup function.
 
-import { movementFigure } from './motion-figures.js';
+import { movementFigure as flatFigure } from './motion-figures.js';
+import { movementFigure3d } from './rom-figures-3d.js';
+
+// 3D picture where the body model can show the movement, the flat drawing otherwise.
+const movementFigure = (id, opts) => movementFigure3d(id, opts) || flatFigure(id, opts);
 
 const base = new URL('./', import.meta.url);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

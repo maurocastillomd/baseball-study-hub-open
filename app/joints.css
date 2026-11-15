@@ -353,3 +353,10 @@ html[data-theme=dark]{--f3-ghost:#2a352f}
 .dl-frame .f3-fig{max-height:none;background:var(--fig-stage);border-radius:12px}
 .dl-pic-stage .f3-phase{max-height:none}
 @media (max-width:640px){.f3-stage{aspect-ratio:1/1}}
+
+/* 3D range-of-motion pictures (rom-figures-3d.js) */
+.rom-pic.fig-stage .rom3-fig{max-width:340px;max-height:none}
+.rom3-deg{font-size:26px}
+.fig-key-ghost3{background:var(--f3-ghost,#e3e8e2);border:1px solid var(--ath-ghost-line)}
+.fig-key-arc3{background:color-mix(in srgb,var(--fig-measure) 22%,var(--fig-stage));border:1.5px solid var(--fig-measure);border-radius:8px 8px 2px 2px}
+.fig-key-measured3{height:0;border-top:3px solid var(--fig-motion);border-radius:0}

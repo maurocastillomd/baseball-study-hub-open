@@ -59,7 +59,7 @@ function normalize(o, ground) {
   const n = {
     label: o.label, ball: o.ball !== false, s: {
       px: o.pelvis[0], py: o.pelvis[1], pz: o.pelvis[2] || 0, yawP: o.yawP || 0, yawS: o.yawS ?? o.yawP ?? 0,
-      lx: lean[0], lz: lean[1], plx: pl[0], plz: pl[1], headYaw: o.head?.[0] ?? 0, headPitch: o.head?.[1] ?? 0,
+      lx: lean[0], lz: lean[1], plx: pl[0], plz: pl[1], headYaw: o.head?.[0] ?? 0, headPitch: o.head?.[1] ?? 0, headRoll: o.head?.[2] ?? 0,
     }, v: {},
   };
   for (const [k, side] of [['foot1', 1], ['foot2', 2]]) {
@@ -87,7 +87,7 @@ export function solve(n, ground) {
   const Qp = qLean(s.plx, s.plz).multiply(qYaw(s.yawP)), Qc = qLean(s.lx, s.lz).multiply(qYaw(s.yawS));
   const up = Y.clone().applyQuaternion(Qp), uc = Y.clone().applyQuaternion(Qc);
   const C = P.clone().addScaledVector(up, DIM.torso * 0.4).addScaledVector(uc, DIM.torso * 0.6);
-  const Qh = qLean(s.lx * 0.45, s.lz * 0.45).multiply(qYaw(s.headYaw)).multiply(new THREE.Quaternion().setFromAxisAngle(X, s.headPitch * D2R));
+  const Qh = qLean(s.lx * 0.45, s.lz * 0.45).multiply(qYaw(s.headYaw)).multiply(new THREE.Quaternion().setFromAxisAngle(X, s.headPitch * D2R)).multiply(new THREE.Quaternion().setFromAxisAngle(Z, -(s.headRoll || 0) * D2R));
   const HC = C.clone().addScaledVector(uc, DIM.neck).addScaledVector(Y.clone().applyQuaternion(Qh), DIM.head + 0.02);
   const j = { P, C, S: C, Qp, Qc, Qh, HC, up, uc };
   for (const side of [1, 2]) {
@@ -250,7 +250,7 @@ export class Figure {
     const dome = new THREE.SphereGeometry(1, 22, 12, 0, Math.PI * 2, 0, kit === 'hitter' ? Math.PI * 0.6 : Math.PI * 0.5);
     this.parts.cap = mesh(dome, M.team); ball('brim', M.team);
     if (kit === 'hitter') { ball('flap', M.team); for (const k of ['batA', 'batB', 'batC']) limb(k, 0.02, 0.02, M.wood); this.parts.batA.seg.geometry = cylGeo(0.014, 0.016); this.parts.batB.seg.geometry = cylGeo(0.016, 0.031); this.parts.batC.seg.geometry = cylGeo(0.031, 0.031); for (const k of ['batA', 'batB', 'batC']) this.parts[k].seg.children[0].geometry = this.parts[k].seg.geometry; ball('knob', M.wood); }
-    else { ball('glove', M.leather); ball('ballObj', M.ball); }
+    else if (kit !== 'plain') { ball('glove', M.leather); ball('ballObj', M.ball); }
     this.pantsLoft = new Loft(3); this.beltLoft = new Loft(2); this.jerseyLoft = new Loft(6);
     mesh(this.pantsLoft.geometry, M.pants); mesh(this.beltLoft.geometry, M.ink); mesh(this.jerseyLoft.geometry, M.jersey);
     this.root.traverse(o => { o.frustumCulled = false; });
@@ -299,7 +299,7 @@ export class Figure {
       const b = j.bat, at2 = k => b.knob.clone().addScaledVector(b.d, DIM.bat * k);
       this._limb('batA', b.knob, at2(0.42)); this._limb('batB', at2(0.42), at2(0.68)); this._limb('batC', at2(0.68), b.tip);
       p.knob.position.copy(b.knob); p.knob.scale.setScalar(0.024);
-    } else {
+    } else if (this.kit !== 'plain') {
       const g = j.arm2, gd = g.H.clone().sub(g.W).normalize();
       this._basis(p.glove, g.H.clone().addScaledVector(gd, 0.045), gd.clone().cross(Y).lengthSq() > 0.01 ? gd.clone().cross(Y).normalize() : X.clone(), gd, [0.085, 0.105, 0.055]);
       p.ballObj.visible = p.ballObj.children[0].visible = j.ball !== false;

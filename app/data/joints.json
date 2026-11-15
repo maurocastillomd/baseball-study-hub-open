@@ -1,6 +1,6 @@
 {
  "version": 1,
- "reviewed": "2026-10-20",
+ "reviewed": "2026-11-13",
  "intro": "Reference values are population norms for adults measured with a universal goniometer (or inclinometer for the spine). They differ by source, age, sex, test position and measurement method. Baseball values describe throwing and hitting populations and are cohort findings, not targets.",
  "bands": [
   {
@@ -54,7 +54,7 @@
   "wilk2011": {
    "short": "Wilk 2011",
    "title": "Wilk KE, Macrina LC, Fleisig GS, et al. Correlation of glenohumeral internal rotation deficit and total rotational motion to shoulder injuries in professional baseball pitchers. Am J Sports Med. 2011;39(2):329-335.",
-   "type": "Prospective cohort, pro pitchers"
+   "type": "Case series, 170 pitcher-seasons, pro pitchers"
   },
   "wilk2015": {
    "short": "Wilk 2015",
@@ -63,8 +63,8 @@
   },
   "camp2017": {
    "short": "Camp 2017",
-   "title": "Camp CL, Zajac JM, Pearson DB, et al. Decreased shoulder external rotation and flexion are greater predictors of injury than internal rotation deficits. Am J Sports Med. 2017;45(9):2151-2156.",
-   "type": "Prospective cohort, pro pitchers"
+   "title": "Camp CL, Zajac JM, Pearson DB, et al. Decreased shoulder external rotation and flexion are greater predictors of injury than internal rotation deficits: analysis of 132 pitcher-seasons in professional baseball. Arthroscopy. 2017;33(9):1629-1636. doi:10.1016/j.arthro.2017.03.025",
+   "type": "Retrospective cohort, 132 pitcher-seasons, one MLB organization"
   },
   "crockett2002": {
    "short": "Crockett 2002",
@@ -125,6 +125,31 @@
    "short": "Fon 1980",
    "title": "Fon GT, Pitt MJ, Thies AC. Thoracic kyphosis: range in normal subjects. AJR Am J Roentgenol. 1980;134(5):979-983.",
    "type": "Radiographic population norms"
+  },
+  "keller2018": {
+   "short": "Keller 2018",
+   "title": "Keller RA, De Giacomo AF, Neumann JA, Limpisvasti O, Tibone JE. Glenohumeral internal rotation deficit and risk of upper extremity injury in overhead athletes: a meta-analysis and systematic review. Sports Health. 2018;10(2):125-132. doi:10.1177/1941738118756577",
+   "type": "Meta-analysis, 17 studies, 2195 overhead athletes"
+  },
+  "pozzi2020": {
+   "short": "Pozzi 2020",
+   "title": "Pozzi F, Plummer HA, Shanley E, et al. Preseason shoulder range of motion screening and in-season risk of shoulder and elbow injuries in overhead athletes: systematic review and meta-analysis. Br J Sports Med. 2020;54(17):1019-1027. doi:10.1136/bjsports-2019-100698",
+   "type": "Meta-analysis of prospective cohorts, 3314 overhead athletes"
+  },
+  "ueda2025": {
+   "short": "Ueda 2025",
+   "title": "Ueda Y, Taniguchi M, Noda T, Minaguchi S, Ichihashi N. Is decreased hip flexibility a risk factor of arm injuries in young baseball players? Systematic review and meta-analysis. Clin J Sport Med. 2025;35(5):602-611. doi:10.1097/JSM.0000000000001285",
+   "type": "Meta-analysis, 11 reports, young baseball players"
+  },
+  "kibler2013": {
+   "short": "Kibler 2013",
+   "title": "Kibler WB, Ludewig PM, McClure PW, Michener LA, Bak K, Sciascia AD. Clinical implications of scapular dyskinesis in shoulder injury: the 2013 consensus statement from the 'Scapular Summit'. Br J Sports Med. 2013;47(14):877-885.",
+   "type": "Consensus statement"
+  },
+  "powden2015": {
+   "short": "Powden 2015",
+   "title": "Powden CJ, Hoch JM, Hoch MC. Reliability and minimal detectable change of the weight-bearing lunge test: a systematic review. Man Ther. 2015;20(4):524-532.",
+   "type": "Systematic review of test reliability"
   }
  },
  "joints": [
@@ -147,19 +172,19 @@
      {
       "test": "irDeficit",
       "threshold": 20,
-      "text": "IR deficit ≥20° vs non-throwing side: GIRD as defined by Burkhart 2003.",
+      "text": "IR deficit ≥20° vs non-throwing side: GIRD as defined by Burkhart 2003. By itself it has not reliably predicted injury (Keller 2018 meta-analysis); read it with total arc and ER.",
       "src": "burkhart"
      },
      {
       "test": "arcDeficit",
       "threshold": 5,
-      "text": "Total rotational motion deficit >5°: associated with higher shoulder injury rates in pro pitchers.",
+      "text": "Total rotational motion deficit >5°: higher injury rate in one pro cohort (Wilk 2011). Not confirmed in the larger 2015 cohort.",
       "src": "wilk2011"
      },
      {
       "test": "erGainBelow",
       "threshold": 5,
-      "text": "Throwing-side ER less than 5° greater than non-throwing side: about 2.2× shoulder injury risk in pro pitchers.",
+      "text": "Throwing-side ER less than 5° greater than non-throwing side: about 2.2× shoulder injury risk in pro pitchers; about 1.9× pooled across three pro cohorts (Pozzi 2020).",
       "src": "wilk2015"
      }
     ]
@@ -182,9 +207,10 @@
      "test": "Supine, knees bent to flatten the lumbar spine. Axis near the acromion; stationary arm along the midaxillary line; moving arm along the humerus toward the lateral epicondyle. Watch for rib flare and lumbar extension.",
      "endFeel": "Firm (posterior capsule, latissimus, teres major)",
      "movers": "Anterior deltoid, coracobrachialis, clavicular pectoralis major; scapular upward rotators for the last third",
-     "baseball": "A flexion deficit of 5° or more vs the non-throwing side predicted injury in pro pitchers, often from latissimus or posterior-inferior tissue stiffness.",
+     "baseball": "A flexion deficit of more than 5° vs the non-throwing side went with about 2.8 times the odds of an elbow injury in pro pitchers (one organization, 132 pitcher-seasons). A larger cohort did not find flexion deficit related to shoulder injury. Often from latissimus or posterior-inferior tissue stiffness.",
      "baseballSrc": [
-      "camp2017"
+      "camp2017",
+      "wilk2015"
      ]
     },
     {
@@ -238,11 +264,12 @@
      "test": "Supine, shoulder 90° abducted, elbow 90° flexed, towel under the humerus to keep it in the scapular plane. Stabilize the coracoid/clavicle to block scapular posterior tilt. Axis at the olecranon; stationary arm vertical; moving arm along the ulna.",
      "endFeel": "Firm (anterior capsule, middle and inferior GH ligaments, subscapularis)",
      "movers": "Infraspinatus, teres minor, posterior deltoid",
-     "baseball": "Pro pitchers commonly show about 125–135° in the throwing shoulder, roughly 7–10° more than the other side. Humeral retrotorsion averaged ≈17° more on the throwing side in pro pitchers, so part of the gain is bony and should not be stretched away or chased. Too little gain matters: <5° greater ER than the non-throwing side carried about 2.2× shoulder injury risk.",
+     "baseball": "Pro pitchers commonly show about 125–135° in the throwing shoulder, roughly 7–10° more than the other side. Humeral retrotorsion averaged ≈17° more on the throwing side in pro pitchers, so part of the gain is bony and should not be stretched away or chased. Too little gain matters: <5° greater ER than the non-throwing side carried about 2.2× shoulder injury risk. Too little ER is the better-supported screen: pooled across three pro cohorts, a throwing-side ER gain under 5° went with about 1.9 times the odds of injury.",
      "baseballSrc": [
       "crockett2002",
       "wilk2015",
-      "camp2017"
+      "camp2017",
+      "pozzi2020"
      ],
      "compare": true
     },
@@ -259,10 +286,12 @@
      "test": "Same position as ER. Stop at the first scapular movement (palpate the coracoid) or the number reflects scapular tipping, not glenohumeral motion.",
      "endFeel": "Firm (posterior capsule, infraspinatus, teres minor)",
      "movers": "Subscapularis, pectoralis major, latissimus dorsi, teres major, anterior deltoid",
-     "baseball": "Throwing-side IR of ≈45–60° is common in pro pitchers. GIRD (Burkhart 2003) is an IR loss ≥20° vs the other side. A loss balanced by equal ER gain (total arc kept) is adaptive; a loss that also shrinks the total arc is the one to address.",
+     "baseball": "Throwing-side IR of ≈45–60° is common in pro pitchers. GIRD (Burkhart 2003) is an IR loss ≥20° vs the other side. A loss balanced by equal ER gain (total arc kept) is adaptive; a loss that also shrinks the total arc is the one to address. Evidence that GIRD by itself predicts injury is weak: in a 2018 meta-analysis no shoulder motion measure reached significance, and a 296-pitcher cohort found GIRD and total-arc deficit were not related to shoulder injury.",
      "baseballSrc": [
       "burkhart",
-      "wilk2011"
+      "wilk2011",
+      "wilk2015",
+      "keller2018"
      ],
      "compare": true
     },
@@ -350,7 +379,8 @@
      "movers": "Trapezius, rhomboids, serratus anterior",
      "baseball": "Medial-border prominence during repeated weighted elevation is the most common dyskinesis pattern on a scapular dyskinesis test.",
      "baseballSrc": [
-      "mcclure2009"
+      "mcclure2009",
+      "kibler2013"
      ]
     },
     {
@@ -677,10 +707,11 @@
      "test": "Seated with the hip and knee at 90°, or supine at 90/90. Axis at the patella; moving arm along the tibial crest. Block pelvic hiking.",
      "endFeel": "Firm (ischiofemoral ligament, posterior capsule)",
      "movers": "Gluteus medius and minimus (anterior fibers), tensor fasciae latae",
-     "baseball": "Lead-hip IR lets the pelvis finish rotating over the front leg. Reported values in pro players vary with test position; compare the same player side to side and across the season. Hip ROM was linked to pitching mechanics in pro pitchers, while the injury link rests on small cohorts.",
+     "baseball": "Lead-hip IR lets the pelvis finish rotating over the front leg. Reported values in pro players vary with test position; compare the same player side to side and across the season. Hip ROM was linked to pitching mechanics in pro pitchers, while the injury link rests on small cohorts. In young players, a 2025 meta-analysis found less lead-hip IR in those with shoulder or elbow injuries.",
      "baseballSrc": [
       "sauers2014",
-      "robb2010"
+      "robb2010",
+      "ueda2025"
      ],
      "compare": true
     },
@@ -1045,7 +1076,8 @@
      "movers": "Tibialis anterior, extensor digitorum longus, extensor hallucis longus",
      "baseball": "Catchers need full dorsiflexion to squat with the heels down. Residual dorsiflexion loss after a lateral sprain is common; re-test the lunge before return.",
      "baseballSrc": [
-      "bennell1998"
+      "bennell1998",
+      "powden2015"
      ],
      "compare": true
     },

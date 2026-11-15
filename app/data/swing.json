@@ -1,6 +1,6 @@
 {
  "version": 1,
- "reviewed": "2026-11-09",
+ "reviewed": "2026-11-13",
  "intro": "The swing is a ground-up chain like the delivery, packed into less than half a second. Force starts at the feet, the pelvis turns first, the upper torso follows, and the arms deliver the bat. Numbers are from lab studies of skilled hitters, taken from each paper's published abstract. They vary by hitter, pitch and method. Lines that start with \"From anatomy\" are reasoning, not measurements.",
  "sources": {
   "welch1995": {
@@ -52,6 +52,11 @@
    "short": "Punchihewa 2021",
    "title": "Punchihewa NG, Arakawa H, Chosa E, Yamako G. A hand-worn inertial measurement unit for detection of bat-ball impact during baseball hitting. Sensors (Basel). 2021;21(9):3002. doi:10.3390/s21093002",
    "type": "Sensor methods study"
+  },
+  "camp2017oblique": {
+   "short": "Camp 2017",
+   "title": "Camp CL, Conte S, Cohen SB, et al. Epidemiology and impact of abdominal oblique injuries in Major and Minor League Baseball. Orthop J Sports Med. 2017;5(3):2325967117694025. doi:10.1177/2325967117694025",
+   "type": "Injury epidemiology, MLB and MiLB 2011-2015, 996 injuries"
   }
  },
  "phases": [
@@ -298,9 +303,10 @@
     "shaffer1993",
     "escamilla2009b"
    ],
-   "tissue": "Trunk wall under its highest demand. In pro baseball, about 70% of abdominal strains in position players were on the side opposite the batting side (the lead side), and at least 92% of abdominal strains were oblique or intercostal.",
+   "tissue": "Trunk wall under its highest demand. In pro baseball, about 70% of abdominal strains in position players were on the side opposite the batting side (the lead side), and at least 92% of abdominal strains were oblique or intercostal. In 2011–2015 MLB and MiLB data, 46% of oblique injuries happened while batting, the lead side was hurt in 77%, and the average injury cost about 22 days.",
    "tissueSrc": [
-    "conte2012"
+    "conte2012",
+    "camp2017oblique"
    ],
    "rom": [
     {
