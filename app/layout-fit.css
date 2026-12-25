@@ -76,6 +76,7 @@
 /* ---------- Curriculum coverage table: stacked on phones ---------- */
 @media (max-width: 760px) {
   .table-scroll:has(.baseball-coverage) { overflow: visible; }
+  .baseball-coverage { min-width: 0; }
   .baseball-coverage, .baseball-coverage tbody, .baseball-coverage tr, .baseball-coverage td { display: block; width: auto; }
   .baseball-coverage thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .baseball-coverage tr { padding: 14px 0; border-bottom: 1px solid var(--line); }

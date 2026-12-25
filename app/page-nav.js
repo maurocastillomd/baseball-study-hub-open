@@ -6,6 +6,8 @@
       (from data/study-plan.json "parts") wherever it appears in the hub. */
 const main = document.getElementById('main');
 const panelScroll = new Map();
+// A mistyped or cut-off address can hold a broken % code, which decodeURIComponent refuses.
+const decoded = text => { try { return decodeURIComponent(text); } catch { return text; } };
 const trail = [location.hash]; // in-app history, so Back never leaves the hub
 
 const icon = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -40,7 +42,7 @@ function feedbackLinks() {
     ? `<a role="menuitem" class="feedback-quick" href="${FEEDBACK_FORM.replace('__PAGE__', encodeURIComponent(w.text.slice(0, 600))).replace(/"/g, '%22')}" target="_blank" rel="noopener">Send feedback on this page</a><p class="feedback-note">No account needed. Or use GitHub:</p>`
     : '';
   return quick + FORMS.map(([file, label, lead]) => {
-    const q = new URLSearchParams({ template: file, title: (lead + [w.title, w.section].filter(Boolean).join(' > ')).slice(0, 110) + (location.hash.length > 1 ? ' (' + decodeURIComponent(location.hash.slice(1)).slice(0, 60) + ')' : ''), where: w.text.slice(0, 600) });
+    const q = new URLSearchParams({ template: file, title: (lead + [w.title, w.section].filter(Boolean).join(' > ')).slice(0, 110) + (location.hash.length > 1 ? ' (' + decoded(location.hash.slice(1)).slice(0, 60) + ')' : ''), where: w.text.slice(0, 600) });
     return `<a role="menuitem" href="${FEEDBACK}/issues/new?${q}" target="_blank" rel="noopener">${label}</a>`;
   }).join('');
 }
@@ -103,7 +105,7 @@ function partFor(route) {
 const CARDS = '.study-item,.study-session,.study-week-row,.study-week-group,.lesson-card,.search-result,.study-resume';
 function paintParts() {
   if (!partsById.size) return;
-  let current = partFor(decodeURIComponent(location.hash || ''));
+  let current = partFor(decoded(location.hash || ''));
   if (current) main.dataset.part = current; else delete main.dataset.part;
   for (const card of main.querySelectorAll(CARDS)) {
     if (card.closest('.study-part') && card.matches('.study-week-row,.study-week-group')) continue;
